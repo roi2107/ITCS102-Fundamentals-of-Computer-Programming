@@ -36,4 +36,50 @@ dark_fantasy = {"Attack on titan": attack_on_titan}
 #main directory
 anime = {"New Anime": fantasy_and_action_adventure, "Old anime": dark_fantasy}
 
-print("=== 1. Going down one level ata a time")
+print("=== 1. Going down one level ata a time") 
+print(anime["Old anime"]["Attack on titan"]["Eren"][1])
+
+print()
+print("=== 2. Loop level 1: categories ===")
+for catergory in anime:
+    print(catergory)
+
+print()
+print("=== 3. Loop levels 1-2: categories and titles ===")
+for catergory, titles in anime.items():
+    print(catergory)
+    for title in titles:
+        print(" -", title)
+
+print()
+print("=== 4. Loop All levels ===")
+for catergory, titles in anime.items():
+    print(catergory)
+    for title, characters in titles.items():
+        print(" " + title)
+        for name, info in characters.items():
+            print("    ", + name)
+            print("       Description:", info[0])
+            print("       Power:", info[1])
+
+print()
+print("=== 5. Count every character ===")
+count = 0
+for titles in anime.values():
+    for characters in titles.values():
+        for name in characters:
+            count = count + 1
+print("Total characters:", count)
+
+print()
+print("=== 6. Search for a character ===")
+search = "Asta"
+found = False
+for catergory, titles in anime.items():
+    for titles, characters in titles.items():
+        if search in characters:
+            print(search, "is from", title, "(" + catergory + ")")
+            print("Power":, characters[search][1])
+            found = True
+if found == False:
+    print(search, "not found.")
